@@ -1,0 +1,6 @@
+/* Right-to-left names. Arabic and Hebrew names start on the right, so the cut mirrors: start on the right, end on the left. */
+@container mt (orientation: portrait) {
+  .mt > * > :dir(rtl) {
+    direction: ltr;
+  }
+}
