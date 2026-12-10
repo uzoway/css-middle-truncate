@@ -1,0 +1,6 @@
+/* Line-height under 1.4. Gives glyphs room above and below the clip, so tall letters, accents and emoji aren’t cut at tight line-heights. */
+.mt {
+  box-sizing: content-box;
+  padding-block: .25em;
+  margin-block: -.25em;
+}
