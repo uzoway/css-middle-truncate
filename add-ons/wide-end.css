@@ -1,0 +1,4 @@
+/* Wider end for CJK or emoji lists. The end is 12ch wide, which holds about 12 Latin characters but only about 8 CJK ones. Set it per list; 12ic holds 12 CJK characters. */
+.cjk-list .mt {
+  --end: 12ic;
+}
