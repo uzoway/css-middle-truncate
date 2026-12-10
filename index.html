@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middle truncation in CSS: demo</title>
+  <meta name="description" content="Truncate long file names in the middle with CSS only. Drag the corner of the list to resize it.">
+  <link rel="stylesheet" href="middle-truncate.css">
+  <link rel="stylesheet" href="add-ons/rtl.css">
+  <link rel="stylesheet" href="add-ons/narrow.css">
+  <link rel="stylesheet" href="add-ons/wide-end.css">
+  <style>
+    :root { color-scheme: light dark; font: 14px/1.4 system-ui, sans-serif; }
+    body { margin: 0; padding: 48px 20px; display: grid; justify-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    p { margin: 0; color: GrayText; font-size: 13px; text-align: center; }
+    /* Drag the bottom-right corner: the native resizer, so the demo needs no JavaScript either. */
+    .demo {
+      resize: horizontal;
+      overflow: hidden;
+      box-sizing: border-box;
+      width: 300px;
+      min-width: 160px;
+      max-width: 100%;
+      border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+      border-radius: 10px;
+    }
+    ul { margin: 0; padding: 4px 0; list-style: none; }
+    ul + ul { border-top: 1px solid color-mix(in srgb, CanvasText 10%, transparent); }
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 12px;
+      padding: 7px 14px;
+    }
+    .date, .note { color: GrayText; }
+    .date { font-size: 0.86em; white-space: nowrap; }
+    .note { grid-column: 1 / -1; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Middle truncation in CSS</h1>
+  <p>Drag the list’s bottom-right corner. No JavaScript on this page.</p>
+  <div class="demo">
+    <ul aria-label="File names">
+      <li>
+        <span class="mt" data-name="Kemi-and-Tolu-wedding-budget-v3.xlsx"><span><span dir="auto" data-name="Kemi-and-Tolu-wedding-budget-v3.xlsx">Kemi-and-Tolu-wedding-budget-v3.xlsx</span></span></span>
+        <span class="date">Nov 3</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Kemi-and-Tolu-wedding-budget-v4-after-venue-call.xlsx"><span><span dir="auto" data-name="Kemi-and-Tolu-wedding-budget-v4-after-venue-call.xlsx">Kemi-and-Tolu-wedding-budget-v4-after-venue-call.xlsx</span></span></span>
+        <span class="date">Nov 10</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Ikoyi-flat-tenancy-agreement-signed-by-both.pdf"><span><span dir="auto" data-name="Ikoyi-flat-tenancy-agreement-signed-by-both.pdf">Ikoyi-flat-tenancy-agreement-signed-by-both.pdf</span></span></span>
+        <span class="date">Nov 12</span>
+      </li>
+      <li>
+        <span class="mt" data-name="cv.pdf"><span><span dir="auto" data-name="cv.pdf">cv.pdf</span></span></span>
+        <span class="date">Nov 14</span>
+        <span class="note">Fits: plain text, no ellipsis</span>
+      </li>
+    </ul>
+    <ul aria-label="Edge cases">
+      <li>
+        <span class="mt" data-name="Mums-old-phone-backup-2026-12-09.tar.gz"><span><span dir="auto" data-name="Mums-old-phone-backup-2026-12-09.tar.gz">Mums-old-phone-backup-2026-12-09.tar.gz</span></span></span>
+        <span class="date">Dec 9</span>
+        <span class="note">Double extension</span>
+      </li>
+      <li>
+        <span class="mt" data-name=".kemi-and-tolu-wedding-site.env.local"><span><span dir="auto" data-name=".kemi-and-tolu-wedding-site.env.local">.kemi-and-tolu-wedding-site.env.local</span></span></span>
+        <span class="date">Dec 2</span>
+        <span class="note">Dotfile</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Wedding speech draft for Tolu (2).docx"><span><span dir="auto" data-name="Wedding speech draft for Tolu (2).docx">Wedding speech draft for Tolu (2).docx</span></span></span>
+        <span class="date">Nov 21</span>
+        <span class="note">Spaces and brackets</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Grandma&#39;s jollof rice recipe  the real one.docx"><span><span dir="auto" data-name="Grandma&#39;s jollof rice recipe  the real one.docx">Grandma&#39;s jollof rice recipe  the real one.docx</span></span></span>
+        <span class="date">Nov 18</span>
+        <span class="note">A double space that has to survive</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Beach day with the cousins 👩‍👩‍👧‍👦👩‍👩‍👧‍👦👍🏾.jpg"><span><span dir="auto" data-name="Beach day with the cousins 👩‍👩‍👧‍👦👩‍👩‍👧‍👦👍🏾.jpg">Beach day with the cousins 👩‍👩‍👧‍👦👩‍👩‍👧‍👦👍🏾.jpg</span></span></span>
+        <span class="date">Oct 30</span>
+        <span class="note">Emoji made of several code points</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Clémence-mémoire-de-fin-d-études-v3.pdf"><span><span dir="auto" data-name="Clémence-mémoire-de-fin-d-études-v3.pdf">Clémence-mémoire-de-fin-d-études-v3.pdf</span></span></span>
+        <span class="date">Oct 28</span>
+        <span class="note">Decomposed accents</span>
+      </li>
+      <li class="cjk-list">
+        <span class="mt" data-name="外婆的红烧肉食谱完整版附照片.pdf"><span><span dir="auto" data-name="外婆的红烧肉食谱完整版附照片.pdf">外婆的红烧肉食谱完整版附照片.pdf</span></span></span>
+        <span class="date">Oct 24</span>
+        <span class="note">CJK</span>
+      </li>
+      <li>
+        <span class="mt" data-name="وصفة-كبسة-جدتي-النسخة-الكاملة.pdf"><span><span dir="auto" data-name="وصفة-كبسة-جدتي-النسخة-الكاملة.pdf">وصفة-كبسة-جدتي-النسخة-الكاملة.pdf</span></span></span>
+        <span class="date">Oct 22</span>
+        <span class="note">Arabic</span>
+      </li>
+      <li>
+        <span class="mt" data-name="מתכון-החלה-של-סבתא-גרסה-מלאה.pdf"><span><span dir="auto" data-name="מתכון-החלה-של-סבתא-גרסה-מלאה.pdf">מתכון-החלה-של-סבתא-גרסה-מלאה.pdf</span></span></span>
+        <span class="date">Oct 20</span>
+        <span class="note">Hebrew</span>
+      </li>
+      <li>
+        <span class="mt" data-name="Kemi-and-Tolu-first-dance-song-shortlist"><span><span dir="auto" data-name="Kemi-and-Tolu-first-dance-song-shortlist">Kemi-and-Tolu-first-dance-song-shortlist</span></span></span>
+        <span class="date">Oct 17</span>
+        <span class="note">No extension</span>
+      </li>
+    </ul>
+  </div>
+  <p><a href="https://uzookafor.com/middle-truncate/">Full write-up and interactive demo</a></p>
+</body>
+</html>
