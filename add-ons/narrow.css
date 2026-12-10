@@ -1,0 +1,10 @@
+/* Narrow rows. When the row can’t hold the whole end and a little of the start, it shows only the end, so the extension stays whole. */
+.mt > * > * {
+  container-type: size;
+  height: calc(var(--end, 12ch) + 2.5em);
+}
+@container (orientation: portrait) {
+  .mt > * > *::before {
+    content: "\2068" attr(data-name) "\2069\2026\A" / "";
+  }
+}
