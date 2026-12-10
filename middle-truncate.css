@@ -1,0 +1,53 @@
+/* Middle truncation for file names. CSS only. */
+.mt {
+  display: grid;
+  min-width: 0;
+  height: 1lh;
+  overflow: clip;
+  white-space: pre-wrap;
+  line-break: anywhere;
+}
+/* Two hidden copies and the visible line share one cell */
+.mt::before,
+.mt::after,
+.mt > * {
+  grid-area: 1 / 1;
+}
+.mt::before,
+.mt::after {
+  content: attr(data-name) / "";
+  visibility: hidden;
+}
+/* Gives the row the name's width, like plain text */
+.mt::before {
+  height: 0;
+}
+/* Turned on its side, so its height is the name's width */
+.mt::after {
+  writing-mode: vertical-lr;
+  text-orientation: sideways;
+  white-space: pre;
+  margin-bottom: -.02px; /* a name that fits exactly stays whole */
+}
+.mt > * {
+  container: mt / size;
+}
+/* Taller than wide: the name is wider than the row. The text becomes a
+   right-to-left paragraph: the whole name, "…", then the real text.
+   Line 1 stops where the last 12ch begin, so line 2 reads start, "…", end.
+   Only line 2 shows, and every cut falls between whole characters. */
+@container mt (orientation: portrait) {
+  .mt > * > * {
+    display: block;
+    direction: rtl;
+    text-align: end;
+    line-height: calc(1lh + 2em);
+    margin-top: calc(-1lh - 1em);
+    text-indent: calc(
+      100cqi - 100cqb + max(1px, min(var(--end, 12ch), 100cqi - 2.5em))
+    );
+  }
+  .mt > * > *::before {
+    content: "\2068" attr(data-name) "\2069\2026\2068" / "";
+  }
+}
